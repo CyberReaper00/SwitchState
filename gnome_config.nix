@@ -1,16 +1,14 @@
 { config, lib, pkgs, ... }:
+let
+	# Get a list of all .nix files in the nix_configs directory
+	nix_config_files = builtins.filter (p: lib.strings.hasSuffix ".nix" p)
+									(builtins.attrNames (builtins.readDir ./nix_configs));
 
+	# Map the filenames to full paths
+	config_paths = builtins.map (name: ./nix_configs + "/${name}") nix_config_files;
+in
 {
-    imports =
-	[
-	    ./hardware-configuration.nix
-	    ./nix_configs/user_settings.nix
-	    ./nix_configs/nix_settings.nix
-	    ./nix_configs/defaults.nix
-	    ./nix_configs/system_settings.nix
-	    ./nix_configs/env_settings.nix
-	    ./nix_configs/security_settings.nix
-    ];
+    imports = [ ./hardware-configuration.nix ] ++ config_paths;
 
 	programs.dconf.enable = true;
 
@@ -18,6 +16,7 @@
 	xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
 	services.gnome.gnome-keyring.enable = true;
 
+	# THIS SYSTEM DOES NOT WORK, I TRIED TO FIX IT BUT IT KEEPS BUGGING OUT
 	hardware.graphics = {
 		enable = true;
 		enable32Bit = true;
@@ -58,12 +57,9 @@
 		desktopManager.gnome.enable = true; 
     };
 
-	environment = {
-		systemPackages = with pkgs // pkgs.lxqt // pkgs.xorg; [
-			feh
-			qterminal
-			xinit
-		];
-	};
+	environment.systemPackages = with pkgs // pkgs.xorg; [
+		feh
+		xinit
+	];
 }
 

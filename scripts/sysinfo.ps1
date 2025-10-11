@@ -8,18 +8,12 @@ while ($true) {
 	})
     if ($wifi -eq $null) { $wifi = "N\A" }
 
-    try {
-		$day = Get-Date -Format "dddd"
-		$date = Get-Date -Format "dd-MM-yy"
-		$time = Get-Date -Format "hh:mm:ss tt"
-    } catch {
-		$day = "N\A"
-		$date = "N\A"
-        $time = "N\A"
-    }
+	$date = date +'%A ═╬═ %d-%m-%y ═╬═ %I:%M:%S'
+	$battery = cat /sys/class/power_supply/BAT0/capacity
+	$bat_status = cat /sys/class/power_supply/BAT0/status
+	$avg_cpu_temp = $(cat /sys/class/hwmon/hwmon4/temp1_input) / 1000
 
-    $status = "  ╠═══ $wifi ═══╬═══ $day ▊ $date ▊ $time ═══╣ "
-    xsetroot -name $status
+    xsetroot -name "╠═══ $wifi ═══╬═══ $date ═══╣;Battery: $battery% | CPU: $avg_cpu_temp°C"
 
     Start-Sleep -Milliseconds 400
-} 
+}

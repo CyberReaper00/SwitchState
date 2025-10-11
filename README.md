@@ -1,13 +1,13 @@
 # SwitchState
 This is my NixOS configuration that I have built it in the most nix way as I possibly could
 
-In this config I can switch my system state to be any DE or WM with just one command, admittedly through an alias in my shell config
+In this config I can switch my system state to be any DE or WM by creating a new system config file, update my flake to look at the new config and then rebuild the system with one command which is an alias to multiple commands to update the system
 
-Currently I have defined five seperate system states that the config can use but with the architecture of nixos and the simplistic design of my setup the number of states (configurations) can be increased to handle and switch between infinite system configs and a new one can be create in about five minutes - they would just need to be defined appropriately
+In the flake i have only defined one file as the system state, even though you can define as many modules as you want and change between them at will, i realized that, that was making the file too cluttered so it is now does only what it needs to and no more
 
 I have made it as simple as possible so that anyone who wants to try using this as their system, whether new or old, can do so. However, the system uses flakes and a very spreadout config of over a dozen files, so it must be advised that people new to NixOS check out the [wiki](https://github.com/CyberReaper00/SwitchState/wiki) that ive made, which goes over how a configuration is setup in nixos and how to use it
 
-If you are not already familiar with the nix way of doing things then going through this config will be next to impossible
+If you are not already familiar with the nix way of doing things then going through this config will be quite difficult
 
 I have done my best to explain the purpose of each file and its contents and how someone might update it, but if any confusion is still there in the README then as was said before you should go read the wiki
 ## Nix Specific Files
@@ -17,15 +17,15 @@ This is my system flake, it is as simple and barren as i couldve possibly made i
 {
 	 description = "Main Flake";
 	 inputs = { nixpkgs.url = "nixpkgs/nixos-25.05"; };
+
 	 outputs = { self, nixpkgs, ... }:
-	 
     let
 		lib = nixpkgs.lib;
     in {
 		nixosConfigurations = {
 			main-config = lib.nixosSystem {
 				system = "x84_64-linux";
-				modules = [ ./dwm_config.nix ];
+				modules = [ ./dwm_config.nix ]; # this file can be replaced with a different nix file that contains the config for a different system state
 			};
 		};
 	};
@@ -43,6 +43,7 @@ There are some simple settings that tell nixos
 	- The path(s) that point to the configuration for the system that i want to build
 ### Dotfile Management [scripts.nix]
 ```
+...
 # ===============> Configs for the nixos user
 # Nvim config
 rm -rf /home/nixos/.config/nvim
@@ -57,12 +58,13 @@ install -m 755 -o nixos -g users /home/nixos/nixos/scripts/brightness_controller
 mkdir -p /home/nixos/.local/share/applications
 ln -sf /home/nixos/nixos/scripts/launcher_scripts /home/nixos/.local/share/applications
 chown nixos:users /home/nixos/.local/share/applications
+...
 ```
 
 I have heard of home-manager and I can see the utility in that but I dont really have that many configs to take care of so I didnt really want to spend time configuring a system in my system to manage some file for some packages in my system, so I just wrote a simple script that runs on startup
 
 It is the simplest nix script that I could think of and in it I have just divided the file into seperate sections for the different users of the system, this is how it functions
-- I just have my configs for my programs, like for nvim and powershell, in my nixos folder and they are just symlinked to the "correct" folders that application expects them to be in
+- I just have my configs for my programs, like for nvim and powershell, in my nixos folder and they are just symlinked to the "correct" folders that the application expects them to be in
 - If you wish to seperate multiple nix-paths in the same line then you can just place a space in between them as I have done above, donot use `,` to seperate them as that is not accepted and will throw an error
 
 - If you wish to seperate multiple nix-paths in the same line then you can just place a space in between them as I have done above, donot use `,` to seperate them as that is not accepted and will throw an error
@@ -104,7 +106,6 @@ I have defined a bunch of other configs for different systems and they all prett
 
 - LXQT [lxqt_config.nix]
 - Gnome [gnome_config.nix]
-- Deepin [deepin_config.nix]
 - BSPWM [bspwm_config.nix]
 - TWM [twm_config.nix]
 ### Environment Settings [env_settings.nix]
@@ -128,12 +129,10 @@ Sometimes both options are available and sometimes only one, this file is for th
 - In this file there are only a few settings that have been declared and these settings are special since they are executed only when the system is being rebuilt
 
 ```
-	xsessionSource =
-		if config.environment.sessionVariables.ENVIRONMENT == "DWM" then pkgs.writeText "dwm_script"
-			''
-				eval $(dbus-launch --sh-syntax --exit-with-session)
-				exec dwm
-			''
+	xsessionSource = pkgs.writeText "system-script" ''
+		eval $(dbus-launch --sh-syntax --exit-with-session)
+		exec dwm
+	''
 			...
 ```
 - The main setting is the `xsessionSource` variable which contains the commands that are written to a temp file and then placed into the nix-store for later referral
@@ -178,7 +177,6 @@ There are many settings that are pretty trivial so i'll just mention them below 
 - Touchpad support
 - New media detection (detecting new usbs or drives connecting to the system)
 - dbus
-- kubo
 ### User Settings [user_settings.nix]
 In this file ive just defined the most basic config for the root user and my user, ive just added powershell as the default shell for both users and added my user to some user-groups
 ## User Specific Files

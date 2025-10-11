@@ -64,14 +64,17 @@
 		# Starting compositor
 		picom = {
 			enable = true;
-			vSync = true;
+			vSync  = true;
 			settings = {
-				opacity-rule = [ "80:class_g = 'XTerm'" ];
-				blur = {
-					method = "gaussian";
-					size = 10;
-					deviation = 5;
-				};
+				opacity-rule = [
+				"80:class_g = 'XTerm'"
+				"80:class_g = 'qterminal'"
+				];
+				# blur = {
+				# 	method = "gaussian";
+				# 	size = 1;
+				# 	deviation = 1;
+				# };
 			};
 		};
 

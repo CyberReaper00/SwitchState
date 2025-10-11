@@ -14,37 +14,35 @@ let
 	config_paths = builtins.map (name: ./nix_configs + "/${name}") nix_config_files;
 in
 {
-    imports =
-	[ ./hardware-configuration.nix ] ++ config_paths;
+    imports = [ ./hardware-configuration.nix ] ++ config_paths;
 
-	environment = {
-		systemPackages = with sets; [
-			alsa-utils
-			blueman
-			cloudflared
-			dconf-editor
-			dwm
-			feh
-			gradience
-			icu
-			libXinerama
-			mesa
-			mousepad
-			nautilus
-			nginx
-			rofi
-			slock
-			udev
-			unzip
-			virtualbox
-			xbindkeys
-			xdpyinfo
-			xlsfonts
-			xinit
-			xsetroot
-			xprintidle
-		];
-	};
+	environment.systemPackages = with sets; [
+		alsa-utils
+		blueman
+		cloudflared
+		dconf-editor
+		dmenu
+		dwm
+		feh
+		gradience
+		icu
+		libXinerama
+		mesa
+		mousepad
+		nautilus
+		nginx
+		slock
+		st
+		udev
+		unzip
+		virtualbox
+		xbindkeys
+		xdpyinfo
+		xlsfonts
+		xinit
+		xsetroot
+		xprintidle
+	];
 
 	services = {
 		xserver = {
@@ -74,7 +72,17 @@ in
 
 		(final: prev: {
 			dwm = prev.dwm.overrideAttrs (old: {
-				src = ./user_configs/dwm-minimal;
+				src = ./user_configs/dwm_minimal;
+			});
+		})
+
+		(final: prev: {
+			dmenu = prev.slock.overrideAttrs (old: {
+				 src = ./user_configs/dmenu_config;
+				 buildInputs = (old.buildInputs or []) ++ [
+					prev.xorg.libXinerama
+					prev.xorg.libXft
+				];
 			});
 		})
 

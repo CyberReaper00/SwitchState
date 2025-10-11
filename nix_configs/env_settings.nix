@@ -8,6 +8,7 @@
 			EDITOR		= "${pkgs.neovim}/bin/nvim";
 			VISUAL		= "${pkgs.neovim}/bin/nvim";
 			BROWSER		= "${pkgs.chromium}/bin/chromium";
+			SHELL		= "${pkgs.powershell}/bin/pwsh";
 			TERMINAL	= "xterm";
 			NIXPKGS_ALLOW_UNFREE = "1";
 		};
@@ -19,18 +20,19 @@
 			bc
 			brightnessctl
 			btop
+			cached-nix-shell
 			copycat
 			easyeffects
 			evtest
 			fastfetch
 			fd
+			file
 			# ffmpeg
 			# firefox
 			flameshot
+			gdb
 			gh
 			git
-			gimp
-			# glib
 			gnome-characters
 			go
 			gpick
@@ -50,6 +52,7 @@
 			pamixer
 			pavucontrol
 			pciutils
+			pinta
 			linuxKernel.packages.linux_6_12.perf
 			picom
 			pulseaudio
@@ -58,8 +61,9 @@
 			qbittorrent-enhanced
 			ripgrep
 			steam
+			steam-run
 			syncthing
-			# sxhkd
+			sxhkd
 			tldr
 			# tmux
 			tor-browser
@@ -92,7 +96,7 @@
 
 			# C Packages
 			gcc
-			gdb
+			# glib
 			pkg-config
 			clang-tools
 		];

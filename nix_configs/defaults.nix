@@ -45,6 +45,7 @@ in
 		dconf.enable = true;
 		kdeconnect.enable = true;
 		steam.enable = true;
+		adb.enable = true;
 
 		chromium = {
 			enable = true;
