@@ -30,5 +30,5 @@ install -m 755 -o nixos -g users /home/nixos/nixos/scripts/brightness_controller
 
 # Custom .desktop files
 mkdir -p /home/nixos/.local/share/applications
-ln -sf /home/nixos/nixos/scripts/launcher_scripts /home/nixos/.local/share/applications
+ln -sf /home/nixos/nixos/scripts/launcher_scripts/ /home/nixos/.local/share/applications
 chown nixos:users /home/nixos/.local/share/applications

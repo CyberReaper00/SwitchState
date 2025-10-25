@@ -1,6 +1,0 @@
-[Desktop Entry]
-Name=Shutdown
-Exec=systemctl poweroff
-Type=Application
-Terminal=false
-Categories=Utility

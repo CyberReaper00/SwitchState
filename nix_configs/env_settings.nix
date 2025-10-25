@@ -8,7 +8,7 @@
 			EDITOR		= "${pkgs.neovim}/bin/nvim";
 			VISUAL		= "${pkgs.neovim}/bin/nvim";
 			BROWSER		= "${pkgs.chromium}/bin/chromium";
-			SHELL		= "${pkgs.powershell}/bin/pwsh";
+			SHELL		= "command-not-found ${pkgs.powershell}/bin/pwsh";
 			TERMINAL	= "xterm";
 			NIXPKGS_ALLOW_UNFREE = "1";
 		};
@@ -73,6 +73,7 @@
 			xclip
 			xev
 			xdotool
+			xkb-switch
 
 			# Games
 			_20kly
