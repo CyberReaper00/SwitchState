@@ -60,6 +60,7 @@
 			qalculate-gtk
 			qbittorrent-enhanced
 			ripgrep
+			simplescreenrecorder
 			steam
 			steam-run
 			syncthing
@@ -74,6 +75,7 @@
 			xev
 			xdotool
 			xkb-switch
+			zoom-us
 
 			# Games
 			_20kly

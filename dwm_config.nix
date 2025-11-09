@@ -50,10 +50,10 @@ in
 			displayManager = {
 				lightdm.enable = true;
 				sessionCommands = ''
-					find '/home/nixos/Pictures/Backgrounds/landscape/' -type f | shuf -n 1 | xargs feh --bg-fill
+					feh --bg-fill /home/nixos/Pictures/Backgrounds/landscape/silk_hal_4k.png
 					pwsh /home/nixos/.sysinfo.ps1 &
 					pwsh /home/nixos/.brightness_controller.ps1 &
-					xterm -fullscreen -e nvim &
+					xterm -e nvim &
 					easyeffects &
 
 					if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
